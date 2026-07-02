@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeverReal Systems</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #1c1c1e;
+            color: #e0e0e0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(145deg, #1c1c1e 0%, #2a2a2e 60%, #1e1e28 100%);
+            background-size: 400% 400%;
+            animation: gradientMove 18s ease infinite;
+            z-index: 0;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image:
+                radial-gradient(2px 2px at 15% 25%, rgba(255,255,255,0.15), transparent),
+                radial-gradient(2px 2px at 35% 65%, rgba(255,255,255,0.10), transparent),
+                radial-gradient(2px 2px at 55% 15%, rgba(255,255,255,0.12), transparent),
+                radial-gradient(2px 2px at 75% 80%, rgba(255,255,255,0.08), transparent),
+                radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.20), transparent),
+                radial-gradient(1px 1px at 10% 85%, rgba(255,255,255,0.15), transparent);
+            background-size: 250px 250px;
+            background-repeat: repeat;
+            animation: particlesFloat 35s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes particlesFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -20px) scale(1.05); }
+            100% { transform: translate(0, 0) scale(1); }
+        }
+
+        .lang-switch {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            background: rgba(36, 36, 40, 0.7);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.08);
+            padding: 8px 20px;
+            border-radius: 30px;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            z-index: 100;
+            transition: 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+        .lang-switch:hover {
+            background: rgba(50, 50, 60, 0.8);
+            color: #fff;
+            border-color: rgba(255,255,255,0.2);
+            transform: scale(1.04);
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.15);
+        }
+
+        .auth-container {
+            background: rgba(28, 28, 32, 0.75);
+            backdrop-filter: blur(16px);
+            padding: 44px 38px;
+            border-radius: 24px;
+            border: 1px solid rgba(255,255,255,0.05);
+            width: 400px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+            animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(30px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .auth-container h2 {
+            margin-bottom: 28px;
+            color: #fff;
+            font-weight: 500;
+            font-size: 26px;
+            letter-spacing: 0.3px;
+            background: linear-gradient(135deg, #ffffff, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-weight: 600;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(45, 45, 52, 0.7);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            color: #fff;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s ease;
+        }
+        .input-group input:focus {
+            border-color: rgba(255, 140, 0, 0.4);
+            background: rgba(50, 50, 58, 0.8);
+            box-shadow: 0 0 25px rgba(255, 140, 0, 0.08);
+            transform: scale(1.01);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #3a3a44, #2a2a32);
+            border: 1px solid rgba(255,255,255,0.06);
+            color: #fff;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            margin-top: 10px;
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #4a4a56, #3a3a48);
+            border-color: rgba(255,255,255,0.12);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+        .btn:active {
+            transform: translateY(0);
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+            transform: rotate(45deg) translateX(-100%);
+            transition: 0.6s ease;
+        }
+        .btn:hover::after {
+            transform: rotate(45deg) translateX(100%);
+        }
+
+        .auth-toggle {
+            margin-top: 22px;
+            font-size: 13px;
+            color: #888;
+            cursor: pointer;
+            display: inline-block;
+            transition: 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+        .auth-toggle:hover {
+            color: #ccc;
+            border-bottom-color: #666;
+        }
+
+        .dashboard {
+            display: none;
+            width: 1000px;
+            min-height: 520px;
+            max-width: 98vw;
+            background: rgba(28, 28, 32, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+            animation: dashboardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 0;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .dashboard.banned {
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 12px;
+            padding: 40px;
+        }
+
+        .dashboard.banned .banned-title {
+            font-size: 32px;
+            font-weight: 600;
+            color: #ff6b6b;
+            letter-spacing: 1px;
+        }
+        .dashboard.banned .banned-reason {
+            font-size: 16px;
+            color: #aaa;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+        .dashboard.banned .banned-user {
+            font-size: 14px;
+            color: #888;
+            margin-top: 8px;
+            padding: 8px 24px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .dashboard.banned .btn {
+            width: auto;
+            padding: 10px 40px;
+            margin-top: 16px;
+        }
+
+        @keyframes dashboardIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .sidebar {
+            width: 280px;
+            min-width: 260px;
+            border-right: 1px solid rgba(255,255,255,0.05);
+            padding: 32px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            flex-shrink: 0;
+        }
+
+        .user-block {
+            background: rgba(45, 45, 52, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 18px;
+            padding: 18px 20px;
+            margin-bottom: 30px;
+            transition: 0.3s ease;
+        }
+        .user-block:hover {
+            border-color: rgba(255,255,255,0.08);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+        .user-block .username {
+            font-weight: 600;
+            font-size: 20px;
+            background: linear-gradient(135deg, #fff, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .user-block .uid {
+            font-size: 13px;
+            color: #888;
+            margin-top: 4px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .tab-btn {
+            width: 100%;
+            padding: 12px 18px;
+            background: transparent;
+            border: 1px solid transparent;
+            border-radius: 14px;
+            color: #999;
+            text-align: left;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: 0.3s ease;
+        }
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.04);
+            color: #ddd;
+        }
+        .tab-btn.active {
+            background: rgba(255, 140, 0, 0.12);
+            border-color: rgba(255, 140, 0, 0.2);
+            color: #fff;
+            box-shadow: 0 0 30px rgba(255, 140, 0, 0.05);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            background: transparent;
+            border: none;
+            color: #aa5555;
+            text-align: left;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: 0.3s ease;
+            border-radius: 14px;
+        }
+        .logout-btn:hover {
+            color: #ff6666;
+            background: rgba(255,60,60,0.06);
+        }
+
+        .content-area {
+            flex: 1;
+            padding: 36px 44px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-width: 0;
+        }
+
+        .tab-content {
+            display: none;
+            animation: slideFade 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            height: 100%;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes slideFade {
+            0% { opacity: 0; transform: translateX(16px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        .tab-content h3 {
+            font-size: 24px;
+            color: #fff;
+            margin-bottom: 24px;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+        }
+
+        .launcher-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .launcher-logo {
+            width: 200px;
+            height: 200px;
+            border-radius: 24px;
+            object-fit: cover;
+            background: rgba(0,0,0,0.2);
+            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            transition: 0.3s ease;
+        }
+        .launcher-logo:hover {
+            transform: scale(1.02);
+            border-color: rgba(255, 140, 0, 0.3);
+            box-shadow: 0 20px 60px rgba(255, 140, 0, 0.15);
+        }
+
+        .launcher-version {
+            font-size: 16px;
+            color: #aaa;
+            letter-spacing: 0.5px;
+        }
+        .launcher-version span {
+            color: #ff8c00;
+            font-weight: 600;
+        }
+
+        .launcher-download-btn {
+            background: rgba(255, 140, 0, 0.15) !important;
+            border: 1px solid rgba(255, 140, 0, 0.2) !important;
+            color: #ffa500 !important;
+            padding: 14px 50px !important;
+            width: auto !important;
+            margin-top: 0 !important;
+            transition: 0.3s ease;
+            border-radius: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .launcher-download-btn:hover {
+            background: rgba(255, 140, 0, 0.25) !important;
+            border-color: rgba(255, 140, 0, 0.4) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 140, 0, 0.15);
+        }
+
+        .token-card {
+            background: rgba(45, 45, 52, 0.5);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 20px;
+            padding: 26px;
+            margin-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: 0.3s ease;
+        }
+        .token-card:hover {
+            border-color: rgba(255, 140, 0, 0.15);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+        }
+
+        .token-display {
+            background: rgba(20, 20, 24, 0.7);
+            padding: 16px 20px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.04);
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #b0e0b0;
+            word-break: break-all;
+            letter-spacing: 0.3px;
+            transition: 0.3s ease;
+        }
+        .token-display:hover {
+            border-color: rgba(255, 140, 0, 0.2);
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.2);
+        }
+        .token-display::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #ff8c00;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 16px 6px 32px;
+            background: rgba(51,51,58,0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 30px;
+            font-size: 12px;
+            color: #bbb;
+            width: fit-content;
+            border: 1px solid rgba(255,255,255,0.04);
+            position: relative;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+        .status-badge::before {
+            content: '';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #4caf50;
+            animation: statusPulse 1.8s ease-in-out infinite;
+        }
+        @keyframes statusPulse {
+            0%, 100% { box-shadow: 0 0 4px rgba(76, 175, 80, 0.4); }
+            50% { box-shadow: 0 0 16px rgba(76, 175, 80, 0.7); }
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+            font-size: 14px;
+            color: #aaa;
+        }
+        .info-row span:last-child {
+            color: #fff;
+            font-weight: 500;
+        }
+
+        #resetTokenBtn {
+            background: rgba(170, 60, 60, 0.2) !important;
+            border-color: rgba(200, 80, 80, 0.2) !important;
+            color: #ff8888 !important;
+            transition: 0.3s ease;
+        }
+        #resetTokenBtn:hover {
+            background: rgba(200, 70, 70, 0.25) !important;
+            border-color: rgba(220, 100, 100, 0.3) !important;
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(200, 70, 70, 0.08);
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+        ::-webkit-scrollbar-thumb { background: #3c3c46; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #555; }
+
+        @media (max-width: 820px) {
+            .dashboard { flex-direction: column; height: auto; width: 98%; border-radius: 20px; }
+            .sidebar { width: 100%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.05); padding: 20px; }
+            .content-area { padding: 24px; }
+            .auth-container { width: 92%; padding: 32px 24px; }
+            .dashboard.banned { padding: 30px 20px; }
+            .dashboard.banned .banned-title { font-size: 26px; }
+            .launcher-logo { width: 140px; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+
+<button class="lang-switch" id="langSwitchBtn">EN</button>
+
+<div id="authWrapper" class="auth-container">
+    <h2 id="authTitle" data-translate="loginTitle">NeverReal Login</h2>
+    <div class="input-group">
+        <label data-translate="labelUsername">Username</label>
+        <input type="text" id="authLogin" placeholder="Enter username">
+    </div>
+    <div class="input-group">
+        <label data-translate="labelPassword">Password</label>
+        <input type="password" id="authPassword" placeholder="••••••••">
+    </div>
+    <button class="btn" id="authBtn" data-translate="btnSignIn">Sign In</button>
+    <div class="auth-toggle" id="authToggle" data-translate="toggleToReg">Ещё нет аккаунта? Зарегистрироваться</div>
+</div>
+
+<div id="dashboardWrapper" class="dashboard">
+    <div class="sidebar">
+        <div class="user-block">
+            <div class="username" id="boxUsername">Loading...</div>
+            <div class="uid" id="boxUid">UID: Loading...</div>
+        </div>
+        <div class="nav-tabs">
+            <button class="tab-btn active" id="tabBtnProfile" onclick="switchTab('profile')" data-translate="tabProfile">Профиль</button>
+            <button class="tab-btn" id="tabBtnLauncher" onclick="switchTab('launcher')" data-translate="tabLauncher">Лаунчер</button>
+            <button class="tab-btn" id="tabBtnSettings" onclick="switchTab('settings')" data-translate="tabSettings">Настройки</button>
+        </div>
+        <button class="logout-btn" id="logoutBtn" data-translate="btnLogout">Выйти из аккаунта</button>
+    </div>
+    <div class="content-area">
+        <div id="tab-profile" class="tab-content active">
+            <h3 data-translate="profileTitle">Профиль пользователя</h3>
+            <div class="info-row"><span data-translate="infoStatus">Статус подписки:</span> <span style="color:#a8ffb2;" data-translate="statusActive">Активна</span></div>
+            <div class="info-row"><span data-translate="infoSoftware">Доступный софт:</span> <span>NeverReal Counter-Strike 2</span></div>
+            <div class="info-row"><span data-translate="infoAccount">Тип аккаунта:</span> <span style="color:#ffa500;">Premium</span></div>
+        </div>
+
+        <div id="tab-launcher" class="tab-content">
+            <h3 data-translate="tabLauncher">Лаунчер</h3>
+            <div class="launcher-content">
+                <img src="NeverRealLogo.png" alt="NeverReal Logo" class="launcher-logo" id="launcherLogo">
+                <div class="launcher-version" data-translate="loaderVersion">Версия лаунчера: <span id="loaderVersionText">1.0.0</span></div>
+                <a href="https://github.com/kweilxD/neverreal/releases/latest" target="_blank" style="text-decoration:none;">
+                    <button class="launcher-download-btn" data-translate="downloadLoader">Скачать лаунчер</button>
+                </a>
+            </div>
+        </div>
+
+        <div id="tab-settings" class="tab-content">
+            <h3 data-translate="settingsTitle">Настройки аккаунта</h3>
+            <p style="font-size:13px;color:#888;margin-bottom:15px;" data-translate="settingsDesc">Используйте токен ниже для авторизации в загрузчике.</p>
+            <div class="token-card">
+                <span class="status-badge" data-translate="badgeToken">API Токен</span>
+                <div class="token-display" id="tokenDisplay">Loading...</div>
+                <button class="btn" id="resetTokenBtn" data-translate="btnResetToken">Сбросить токен</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+import { initializeApp as f0 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth as f1, signInWithEmailAndPassword as f2, createUserWithEmailAndPassword as f3, onAuthStateChanged as f4, signOut as f5 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getDatabase as f6, ref as f7, set as f8, get as f9, child as fA } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const x1 = {
+    ru: {
+        loginTitle:"NeverReal Вход",
+        regTitle:"NeverReal Регистрация",
+        labelUsername:"Имя пользователя",
+        labelPassword:"Пароль",
+        placeholderUser:"Введите имя пользователя",
+        btnSignIn:"Войти",
+        btnSignUp:"Зарегистрироваться",
+        toggleToReg:"Ещё нет аккаунта? Зарегистрироваться",
+        toggleToLogin:"Уже есть аккаунт? Войти",
+        tabProfile:"Профиль",
+        tabLauncher:"Лаунчер",
+        tabSettings:"Настройки",
+        btnLogout:"Выйти из аккаунта",
+        profileTitle:"Профиль пользователя",
+        infoStatus:"Статус подписки:",
+        statusActive:"Активна",
+        infoSoftware:"Доступный софт:",
+        infoAccount:"Тип аккаунта:",
+        settingsTitle:"Настройки аккаунта",
+        settingsDesc:"Используйте токен ниже для авторизации в загрузчике.",
+        badgeToken:"API Токен",
+        btnResetToken:"Сбросить токен",
+        downloadLoader:"Скачать лаунчер",
+        loaderVersion:"Версия лаунчера:",
+        alertFields:"Заполните все поля!",
+        alertRegError:"Ошибка регистрации: ",
+        alertLoginError:"Ошибка входа: ",
+        confirmReset:"Вы уверены, что хотите сбросить токен?",
+        alertResetSuccess:"Токен обновлён!",
+        bannedTitle:"Аккаунт заблокирован",
+        bannedReason:"Причина: "
+    },
+    en: {
+        loginTitle:"NeverReal Login",
+        regTitle:"NeverReal Registration",
+        labelUsername:"Username",
+        labelPassword:"Password",
+        placeholderUser:"Enter username",
+        btnSignIn:"Sign In",
+        btnSignUp:"Sign Up",
+        toggleToReg:"Don't have an account? Register",
+        toggleToLogin:"Already have an account? Sign In",
+        tabProfile:"Profile",
+        tabLauncher:"Launcher",
+        tabSettings:"Settings",
+        btnLogout:"Logout",
+        profileTitle:"User Profile",
+        infoStatus:"Subscription status:",
+        statusActive:"Active",
+        infoSoftware:"Available software:",
+        infoAccount:"Account type:",
+        settingsTitle:"Account Settings",
+        settingsDesc:"Use the token below for loader authorization.",
+        badgeToken:"API Token",
+        btnResetToken:"Reset Token",
+        downloadLoader:"Download Loader",
+        loaderVersion:"Loader version:",
+        alertFields:"Please fill in all fields!",
+        alertRegError:"Registration error: ",
+        alertLoginError:"Login error: ",
+        confirmReset:"Are you sure you want to reset your token?",
+        alertResetSuccess:"Token updated!",
+        bannedTitle:"Account banned",
+        bannedReason:"Reason: "
+    }
+};
+
+function setCookie(name, value, days) {
+    const expires = new Date(Date.now() + days * 864e5).toUTCString();
+    document.cookie = name + '=' + encodeURIComponent(value) + '; expires=' + expires + '; path=/';
+}
+
+function getCookie(name) {
+    return document.cookie.split('; ').reduce((r, v) => {
+        const parts = v.split('=');
+        return parts[0] === name ? decodeURIComponent(parts[1]) : r;
+    }, '');
+}
+
+function deleteCookie(name) {
+    document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;';
+}
+
+let x2 = localStorage.getItem("lang") || "ru";
+
+function x3() {
+    document.getElementById("langSwitchBtn").innerText = x2 === "ru" ? "EN" : "RU";
+    document.querySelectorAll("[data-translate]").forEach(el => {
+        const key = el.getAttribute("data-translate");
+        if (x1[x2][key]) el.innerText = x1[x2][key];
+    });
+    document.getElementById("authLogin").placeholder = x1[x2]["placeholderUser"];
+    if (!x4) {
+        document.getElementById("authTitle").innerText = x1[x2]["loginTitle"];
+        document.getElementById("authBtn").innerText = x1[x2]["btnSignIn"];
+        document.getElementById("authToggle").innerText = x1[x2]["toggleToReg"];
+    } else {
+        document.getElementById("authTitle").innerText = x1[x2]["regTitle"];
+        document.getElementById("authBtn").innerText = x1[x2]["btnSignUp"];
+        document.getElementById("authToggle").innerText = x1[x2]["toggleToLogin"];
+    }
+}
+
+document.getElementById("langSwitchBtn").addEventListener("click", () => {
+    x2 = x2 === "ru" ? "en" : "ru";
+    localStorage.setItem("lang", x2);
+    x3();
+});
+
+const x5 = {
+    apiKey: "AIzaSyB0uCkmcSGwQ2546C8zOk-rfUi_ov_aDxw",
+    authDomain: "neverreal-xd.firebaseapp.com",
+    databaseURL: "https://neverreal-xd-default-rtdb.firebaseio.com",
+    projectId: "neverreal-xd",
+    storageBucket: "neverreal-xd.firebasestorage.app",
+    messagingSenderId: "480868377174",
+    appId: "1:480868377174:web:6b2ca2238a41f6df2411f7",
+    measurementId: "G-35334WJFBR"
+};
+
+const x6 = f0(x5);
+const x7 = f1(x6);
+const x8 = f6(x6);
+
+let x4 = false;
+let x9 = null;
+let xA = "";
+
+function xB() {
+    const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    let r = '-';
+    for (let i = 0; i < 34; i++) r += chars.charAt(Math.floor(Math.random() * chars.length));
+    return r + '-';
+}
+
+function showBanned(reason) {
+    const wrapper = document.getElementById("dashboardWrapper");
+    wrapper.innerHTML = `
+        <div class="banned-title">${x1[x2]["bannedTitle"]}</div>
+        <div class="banned-reason">${x1[x2]["bannedReason"]}${reason || 'Violation of terms of service'}</div>
+        <div class="banned-user" id="bannedUsername">${x9 ? x9.username : 'User'}</div>
+        <button class="btn" id="bannedLogoutBtn">${x1[x2]["btnLogout"]}</button>
+    `;
+    wrapper.classList.add("banned");
+    document.getElementById("authWrapper").style.display = "none";
+
+    document.getElementById("bannedLogoutBtn").addEventListener("click", () => {
+        deleteCookie('nr_uid');
+        deleteCookie('nr_token');
+        f5(x7);
+        location.reload();
+    });
+}
+
+async function restoreSession() {
+    const uid = getCookie('nr_uid');
+    const token = getCookie('nr_token');
+    if (uid && token) {
+        try {
+            const ref = f7(x8);
+            const snap = await f9(fA(ref, `web_users/${uid}`));
+            if (snap.exists()) {
+                const data = snap.val();
+                if (data.token === token && data.IsBanned !== 1) {
+                    x9 = data;
+                    xA = token;
+                    document.getElementById("authWrapper").style.display = "none";
+                    document.getElementById("dashboardWrapper").style.display = "flex";
+                    document.getElementById("dashboardWrapper").classList.remove("banned");
+                    document.getElementById("boxUsername").innerText = data.username;
+                    document.getElementById("boxUid").innerText = `UID: ${data.uid}`;
+                    document.getElementById("tokenDisplay").innerText = token;
+                    document.getElementById("loaderVersionText").innerText = "1.0.0";
+                    x3();
+                    return true;
+                }
+            }
+        } catch (e) { console.error("Session restore error:", e); }
+    }
+    return false;
+}
+
+function showDashboard(data, token) {
+    document.getElementById("authWrapper").style.display = "none";
+    document.getElementById("dashboardWrapper").style.display = "flex";
+    document.getElementById("dashboardWrapper").classList.remove("banned");
+    document.getElementById("boxUsername").innerText = data.username;
+    document.getElementById("boxUid").innerText = `UID: ${data.uid}`;
+    document.getElementById("tokenDisplay").innerText = token;
+    document.getElementById("loaderVersionText").innerText = "1.0.0";
+    x9 = data;
+    xA = token;
+    x3();
+}
+
+f4(x7, async (user) => {
+    if (user) {
+        const banned = await checkBanned(user.uid);
+        if (banned) {
+            const reason = await getBanReason(user.uid);
+            await xC(user.uid);
+            showBanned(reason);
+            return;
+        }
+        await xC(user.uid);
+        showDashboard(x9, xA);
+        setCookie('nr_uid', user.uid, 30);
+        setCookie('nr_token', xA, 30);
+    } else {
+        const restored = await restoreSession();
+        if (!restored) {
+            document.getElementById("authWrapper").style.display = "block";
+            document.getElementById("dashboardWrapper").style.display = "none";
+            document.getElementById("dashboardWrapper").classList.remove("banned");
+            deleteCookie('nr_uid');
+            deleteCookie('nr_token');
+        }
+    }
+    x3();
+});
+
+async function checkBanned(uid) {
+    try {
+        const ref = f7(x8);
+        const snap = await f9(fA(ref, `web_users/${uid}`));
+        if (snap.exists()) {
+            const data = snap.val();
+            if (data.IsBanned !== undefined && data.IsBanned === 1) return true;
+        }
+        return false;
+    } catch (e) {
+        console.error("Banned check error:", e);
+        return false;
+    }
+}
+
+async function getBanReason(uid) {
+    try {
+        const ref = f7(x8);
+        const snap = await f9(fA(ref, `web_users/${uid}`));
+        if (snap.exists()) {
+            const data = snap.val();
+            return data.BanReason || 'Violation of terms of service';
+        }
+        return 'Violation of terms of service';
+    } catch (e) {
+        return 'Violation of terms of service';
+    }
+}
+
+async function xC(uid) {
+    const ref = f7(x8);
+    try {
+        const snap = await f9(fA(ref, `web_users/${uid}`));
+        if (snap.exists()) {
+            x9 = snap.val();
+            xA = x9.token;
+            return x9;
+        }
+    } catch (e) { console.error(e); }
+    return null;
+}
+
+document.getElementById("authBtn").addEventListener("click", async () => {
+    const login = document.getElementById("authLogin").value.trim();
+    const pass = document.getElementById("authPassword").value;
+    if (!login || !pass) return alert(x1[x2]["alertFields"]);
+    const email = `${login}@neverreal.cc`;
+    if (x4) {
+        try {
+            const cred = await f3(x7, email, pass);
+            const user = cred.user;
+            const snap = await f9(fA(f7(x8), "global_uid_counter"));
+            let uid = 1;
+            if (snap.exists()) uid = Number(snap.val()) + 1;
+            await f8(f7(x8, "global_uid_counter"), uid);
+            const token = xB();
+            await f8(f7(x8, `users/${token}`), {
+                username: login,
+                serial: "Not_Bound_HWID",
+                IsBanned: 0,
+                BanReason: ""
+            });
+            await f8(f7(x8, `web_users/${user.uid}`), {
+                username: login,
+                uid: uid,
+                token: token,
+                IsBanned: 0,
+                BanReason: ""
+            });
+        } catch (err) {
+            alert(x1[x2]["alertRegError"] + err.message);
+        }
+    } else {
+        try {
+            await f2(x7, email, pass);
+        } catch (err) {
+            alert(x1[x2]["alertLoginError"] + err.message);
+        }
+    }
+});
+
+document.getElementById("resetTokenBtn").addEventListener("click", async () => {
+    if (!x7.currentUser || !x9) return;
+    if (confirm(x1[x2]["confirmReset"])) {
+        const old = x9.token;
+        const token = xB();
+        await f8(f7(x8, `users/${old}`), null);
+        await f8(f7(x8, `users/${token}`), {
+            username: x9.username,
+            serial: "Not_Bound_HWID",
+            IsBanned: 0,
+            BanReason: ""
+        });
+        await f8(f7(x8, `web_users/${x7.currentUser.uid}/token`), token);
+        x9.token = token;
+        document.getElementById("tokenDisplay").innerText = token;
+        alert(x1[x2]["alertResetSuccess"]);
+        setCookie('nr_token', token, 30);
+    }
+});
+
+document.getElementById("logoutBtn").addEventListener("click", () => {
+    deleteCookie('nr_uid');
+    deleteCookie('nr_token');
+    f5(x7);
+});
+
+document.getElementById("authToggle").addEventListener("click", () => { x4 = !x4; x3(); });
+x3();
+
+if (!getCookie('nr_uid')) {
+    document.getElementById("authWrapper").style.display = "block";
+    document.getElementById("dashboardWrapper").style.display = "none";
+}
+</script>
+
+<script>
+function switchTab(name) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(`tab-${name}`).classList.add('active');
+    document.getElementById(`tabBtn${name.charAt(0).toUpperCase() + name.slice(1)}`).classList.add('active');
+}
+</script>
+
+</body>
+</html>
