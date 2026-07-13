@@ -473,32 +473,6 @@
             box-shadow: 0 8px 40px rgba(0,0,0,0.15);
         }
 
-        .token-display {
-            background: rgba(20, 20, 24, 0.6);
-            padding: 16px 20px;
-            border-radius: 14px;
-            border: 1px solid rgba(255,255,255,0.03);
-            font-family: 'Courier New', monospace;
-            font-size: 14px;
-            color: #8aaa8a;
-            word-break: break-all;
-            letter-spacing: 0.3px;
-            transition: 0.3s ease;
-        }
-        .token-display:hover {
-            border-color: rgba(255,255,255,0.08);
-            box-shadow: inset 0 0 30px rgba(0,0,0,0.2);
-        }
-        .token-display::after {
-            content: '|';
-            animation: blink 1s step-end infinite;
-            color: #888;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
         .status-badge {
             display: inline-block;
             padding: 6px 16px 6px 32px;
@@ -714,6 +688,7 @@
         <button class="logout-btn" id="logoutBtn" data-translate="btnLogout">Выйти из аккаунта</button>
     </div>
     <div class="content-area">
+        <!-- Вкладка Профиль -->
         <div id="tab-profile" class="tab-content active">
             <h3 data-translate="profileTitle">Профиль пользователя</h3>
             <div class="info-row"><span data-translate="infoStatus">Статус подписки:</span> <span style="color:#8aaa8a;" data-translate="statusActive">Активна</span></div>
@@ -721,17 +696,19 @@
             <div class="info-row"><span data-translate="infoAccount">Тип аккаунта:</span> <span style="color:#aaa;">Free</span></div>
         </div>
 
+        <!-- Вкладка Лаунчер -->
         <div id="tab-launcher" class="tab-content">
             <h3 data-translate="tabLauncher">Лаунчер</h3>
             <div class="launcher-content">
                 <img src="NeverRealLogo.png" alt="NeverReal Logo" class="launcher-logo" id="launcherLogo">
                 <div class="launcher-version" data-translate="loaderVersion">Версия лаунчера: <span id="loaderVersionText">1.0.0</span></div>
-                <a href="https://github.com/hozakodev/nrfiles/releases/download/v1.0.1/NeverReal-loader.exe" target="_blank" style="text-decoration:none;">
+                <a href="https://github.com/hozakodev/nrfiles/releases/download/Actual/NeverReal-Loader.exe" target="_blank" style="text-decoration:none;">
                     <button class="launcher-download-btn" data-translate="downloadLoader">Скачать лаунчер</button>
                 </a>
             </div>
         </div>
 
+        <!-- Вкладка Маркет -->
         <div id="tab-market" class="tab-content">
             <h3 data-translate="marketTitle">Маркет скриптов и конфигов</h3>
             <div id="marketItems" class="market-items-container">
@@ -739,6 +716,7 @@
             </div>
         </div>
 
+        <!-- Вкладка Админ -->
         <div id="tab-admin" class="tab-content">
             <h3 data-translate="adminTitle">Управление маркетом</h3>
             <div style="background:rgba(45,45,52,0.2); padding:20px; border-radius:14px; border:1px solid rgba(255,255,255,0.03);">
@@ -782,12 +760,12 @@
             </div>
         </div>
 
+        <!-- Вкладка Настройки (только кнопка сброса) -->
         <div id="tab-settings" class="tab-content">
             <h3 data-translate="settingsTitle">Настройки аккаунта</h3>
-            <p style="font-size:13px;color:#888;margin-bottom:15px;" data-translate="settingsDesc">Используйте токен ниже для авторизации в загрузчике.</p>
+            <p style="font-size:13px;color:#888;margin-bottom:15px;" data-translate="settingsDesc">Управление токеном</p>
             <div class="token-card">
-                <span class="status-badge" data-translate="badgeToken">API Токен</span>
-                <div class="token-display" id="tokenDisplay">Loading...</div>
+                <!-- Убрано отображение токена, оставлена только кнопка сброса -->
                 <button class="btn" id="resetTokenBtn" data-translate="btnResetToken">Сбросить токен</button>
             </div>
         </div>
@@ -822,7 +800,7 @@ const x1 = {
         infoSoftware:"Доступный софт:",
         infoAccount:"Тип аккаунта:",
         settingsTitle:"Настройки аккаунта",
-        settingsDesc:"Используйте токен ниже для авторизации в загрузчике.",
+        settingsDesc:"Управление токеном",
         badgeToken:"API Токен",
         btnResetToken:"Сбросить токен",
         downloadLoader:"Скачать лаунчер",
@@ -859,7 +837,7 @@ const x1 = {
         infoSoftware:"Available software:",
         infoAccount:"Account type:",
         settingsTitle:"Account Settings",
-        settingsDesc:"Use the token below for loader authorization.",
+        settingsDesc:"Token management",
         badgeToken:"API Token",
         btnResetToken:"Reset Token",
         downloadLoader:"Download Loader",
@@ -990,8 +968,6 @@ async function restoreSession() {
                     if (usernameEl) usernameEl.innerText = data.username;
                     const uidEl = document.getElementById("boxUid");
                     if (uidEl) uidEl.innerText = `UID: ${data.uid}`;
-                    const tokenEl = document.getElementById("tokenDisplay");
-                    if (tokenEl) tokenEl.innerText = token;
                     const verEl = document.getElementById("loaderVersionText");
                     if (verEl) verEl.innerText = "1.0.0";
                     x3();
@@ -1023,8 +999,6 @@ function showDashboard(data, token) {
     if (usernameEl) usernameEl.innerText = data.username;
     const uidEl = document.getElementById("boxUid");
     if (uidEl) uidEl.innerText = `UID: ${data.uid}`;
-    const tokenEl = document.getElementById("tokenDisplay");
-    if (tokenEl) tokenEl.innerText = token;
     const verEl = document.getElementById("loaderVersionText");
     if (verEl) verEl.innerText = "1.0.0";
     x9 = data;
@@ -1165,8 +1139,6 @@ document.getElementById("resetTokenBtn").addEventListener("click", async () => {
         });
         await f8(f7(x8, `web_users/${x7.currentUser.uid}/token`), token);
         x9.token = token;
-        const tokenEl = document.getElementById("tokenDisplay");
-        if (tokenEl) tokenEl.innerText = token;
         alert(x1[x2]["alertResetSuccess"]);
         setCookie('nr_token', token, 30);
     }
@@ -1362,7 +1334,7 @@ window.deleteMarketItem = async function(id) {
     if (!confirm(`Удалить "${id}" из маркета?`)) return;
     try {
         await fB(f7(x8, `market/items/${id}`));
-        alert('✅ Удалено');
+        alert('Удалено.');
         loadAdminList();
         loadMarket();
     } catch (e) {
